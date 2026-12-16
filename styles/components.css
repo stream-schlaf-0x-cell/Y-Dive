@@ -1687,4 +1687,12 @@
   .ab-time {
     grid-column: 1 / -1;
   }
+  .plugin-tabs {
+    gap: 4px;
+    padding-inline: 12px;
+  }
+  .plugin-tabs button {
+    font-size: 0.8rem;
+    padding: 12px 6px;
+  }
 }
