@@ -18,11 +18,11 @@ h1 .brand{color:#bac5c7;font-weight:560}
 h1 i{display:inline-block;height:.67em;margin:0 .39em;border-left:1px solid #6f7f83;transform:skew(-16deg)}
 .measure{text-align:right;font-size:clamp(13px,1.4vw,16px);font-variant-numeric:tabular-nums;letter-spacing:.015em}
 .measure span{display:block;color:var(--sub);font-size:12px;letter-spacing:.02em}
-.stage{position:relative;overflow:hidden;isolation:isolate;width:100%;height:clamp(340px,69svh,785px);border:1px solid rgba(83,194,249,0.22);border-radius:14px;background:radial-gradient(ellipse at 50% 45%,#4b5760 0%,#263038 72%,#131a20 100%);box-shadow:inset 0 0 64px rgba(6,10,14,0.55);cursor:grab;touch-action:none}
+.stage{position:relative;overflow:hidden;isolation:isolate;width:min(100%,calc(65svh * 1.5));aspect-ratio:3/2;max-height:66svh;margin:0 auto;border:1px solid rgba(88,196,246,0.24);border-radius:16px;background:#4e5a61;cursor:grab;touch-action:none;box-shadow:0 24px 64px rgba(0,0,0,0.6)}
 .stage:active{cursor:grabbing}
 .stage:focus-visible,button:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
 .stage canvas,.stage img{position:absolute;display:block;width:100%;height:100%;inset:0}
-.stage img{object-fit:contain;user-select:none;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 72% 88% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 72% 88% at 50% 50%,#000 58%,transparent 100%)}
+.stage img{object-fit:cover;user-select:none;pointer-events:none}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0 8px}
 .views,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
 button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin:0;padding:0 12px;color:var(--sub);background:transparent;border:1px solid transparent;border-radius:7px;cursor:pointer;font:550 14px/1.2 Inter,Roboto,system-ui,sans-serif}

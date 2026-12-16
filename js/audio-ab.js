@@ -17,17 +17,18 @@ export function clearAudioStopper(stopper) {
   if (activeStopper === stopper) activeStopper = null;
 }
 
-// Inline card quick-listen player
+// Inline quick-listen player (supports both "▶ Listen" chips and compact "▶" buttons)
 let cardAudio = null;
 let cardBtn = null;
+let cardPlayLabel = '▶ Listen';
 
-export function toggleCardAudition(src, button) {
+export function toggleCardAudition(src, button, playLabel = '▶ Listen', stopLabel = '■ Stop') {
   if (!src) return;
 
   if (cardBtn === button && cardAudio && !cardAudio.paused) {
     cardAudio.pause();
     button.setAttribute('aria-pressed', 'false');
-    button.innerHTML = '▶ Listen';
+    button.textContent = playLabel;
     clearAudioStopper(stopCard);
     return;
   }
@@ -36,7 +37,7 @@ export function toggleCardAudition(src, button) {
 
   if (cardBtn && cardBtn !== button) {
     cardBtn.setAttribute('aria-pressed', 'false');
-    cardBtn.innerHTML = '▶ Listen';
+    cardBtn.textContent = cardPlayLabel;
   }
 
   if (!cardAudio) {
@@ -45,7 +46,7 @@ export function toggleCardAudition(src, button) {
     cardAudio.addEventListener('ended', () => {
       if (cardBtn) {
         cardBtn.setAttribute('aria-pressed', 'false');
-        cardBtn.innerHTML = '▶ Listen';
+        cardBtn.textContent = cardPlayLabel;
       }
       clearAudioStopper(stopCard);
     });
@@ -57,12 +58,13 @@ export function toggleCardAudition(src, button) {
   }
 
   cardBtn = button;
+  cardPlayLabel = playLabel;
   button.setAttribute('aria-pressed', 'true');
-  button.innerHTML = '■ Stop';
+  button.textContent = stopLabel;
   cardAudio.currentTime = 0;
   cardAudio.play().catch(() => {
     button.setAttribute('aria-pressed', 'false');
-    button.innerHTML = '▶ Listen';
+    button.textContent = playLabel;
   });
 }
 
@@ -72,7 +74,7 @@ function stopCard() {
   }
   if (cardBtn) {
     cardBtn.setAttribute('aria-pressed', 'false');
-    cardBtn.innerHTML = '▶ Listen';
+    cardBtn.textContent = cardPlayLabel;
     cardBtn = null;
   }
 }

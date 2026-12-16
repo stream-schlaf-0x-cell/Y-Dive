@@ -2,9 +2,9 @@
 
 const JAM_COPY = {
   en: {
-    eyebrow: 'Studio 2.8.8 · Live Performance Handbook',
+    eyebrow: 'Studio 2.8.8 · Reference Stage Manual',
     titleHtml: 'Play Ydive <em>live.</em>',
-    lede: 'MPK mini, APC40 mkII, iPad Safari, and external instruments on stage — the exact workflow for building loops, shaping shared space, and jamming without a laptop.',
+    lede: 'A practical stage manual written around one real rig (APC40 mkII, MPK mini, iPad Safari, and Stereo Line-In) — the same looping, pedalboard, and routing workflow adapts to any class-compliant USB keyboard, controller, or external instrument.',
     schematicLabel: 'Live Rig Signal Architecture',
     schematicTitle: 'From hardware fingers to 8 tracks and shared space',
     nodes: [
@@ -187,9 +187,9 @@ const JAM_COPY = {
   },
 
   de: {
-    eyebrow: 'Studio 2.8.8 · Live-Bedienungsanleitung',
+    eyebrow: 'Studio 2.8.8 · Referenz-Bühnenanleitung',
     titleHtml: 'Ydive <em>live spielen.</em>',
-    lede: 'MPK mini, APC40 mkII, iPad Safari und externe Instrumente auf der Bühne — der direkte Praxisweg für Loops, Raumklang und freies Jammen ohne Laptop.',
+    lede: 'Praxisanleitung anhand eines konkreten Live-Setups (APC40 mkII, MPK mini, iPad Safari und Stereo-Line-In) — derselbe Ablauf für Loops, Pedalboards und Raumklang funktioniert flexibel mit beliebiger kompatibler Hardware.',
     schematicLabel: 'Signalweg im Live-Setup',
     schematicTitle: 'Von den Controllern über 8 Spuren in den gemeinsamen Raum',
     nodes: [

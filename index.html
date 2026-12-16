@@ -3,12 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080c10">
-  <meta name="description" content="Ydive Machine & 27-Plugin Audio Suite — standalone 8-track live instrument (Studio 2.8.8), interactive APC40/MPK/Line-In jamming manual, 3D Manta hardware, and macOS VST3 / LV2 documentation.">
-  <title>ydive audio · Machine, Studio 2.8.8 & 27-Plugin Suite</title>
+  <meta name="theme-color" content="#070a0e">
+  <meta name="description" content="Ydive Audio — An open-source standalone audio machine and 27-plugin instrument & effect ecosystem. Flexible hardware, modular pedalboards, LV2 & VST3.">
+  <title>ydive audio · Open Instrument &amp; 27-Plugin Ecosystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles/tokens.css">
   <link rel="stylesheet" href="./styles/layout.css">
   <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/landing.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -16,21 +20,23 @@
   <header class="topbar">
     <nav class="wrap nav" aria-label="Main navigation">
       <a href="#top" class="brand" aria-label="Ydive Audio home">
-        <b>ydive</b><span>audio</span>
+        <b><i>y</i>dive</b><span>audio</span>
       </a>
 
       <div class="nav-links">
-        <a href="#studio">Studio 2.8.8</a>
-        <a href="#jam">Jam Manual</a>
-        <a href="#plugins">Suite (27)</a>
-        <a href="#suite">Plugin Guide</a>
-        <a href="#station">Hardware</a>
+        <a href="#ecosystem">Philosophy</a>
+        <a href="#engine">Engine</a>
+        <a href="#suite-showcase">The Suite</a>
+        <a href="#hardware">Hardware</a>
       </div>
 
       <div class="nav-actions">
-        <button type="button" class="nav-3d-btn" data-open-model>
+        <button type="button" class="nav-pill-btn" data-open-model>
           <span aria-hidden="true">◇</span> 3D Manta
         </button>
+        <a class="nav-pill-btn is-docs" href="./docs.html">
+          Docs &amp; Manuals →
+        </a>
         <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
@@ -40,136 +46,150 @@
     </nav>
 
     <div class="mobile-drawer" id="mobile-drawer">
-      <a href="#studio">Studio 2.8.8 <span aria-hidden="true">→</span></a>
-      <a href="#jam">Live Jam Manual (EN / DE) <span aria-hidden="true">→</span></a>
-      <a href="#plugins">The Suite · 27 Plugins <span aria-hidden="true">→</span></a>
-      <a href="#suite">Deep Plugin Guide <span aria-hidden="true">→</span></a>
-      <a href="#station">Manta Hardware <span aria-hidden="true">→</span></a>
-      <a href="#playbook">DAW &amp; VST3 Playbook <span aria-hidden="true">→</span></a>
-      <button type="button" data-open-model>Explore Manta in 3D <span aria-hidden="true">↗</span></button>
+      <a href="#ecosystem">Philosophy <span aria-hidden="true">↓</span></a>
+      <a href="#engine">Inside the Engine <span aria-hidden="true">↓</span></a>
+      <a href="#suite-showcase">The Suite (27 Voices) <span aria-hidden="true">↓</span></a>
+      <a href="#hardware">The Manta Hardware <span aria-hidden="true">↓</span></a>
+      <a href="./docs.html">Docs · Plugin Guide &amp; Live Manual <span aria-hidden="true">→</span></a>
+      <button type="button" data-open-model>Inspect Manta in 3D <span aria-hidden="true">↗</span></button>
     </div>
   </header>
 
   <main id="main">
-    <!-- 1. HERO: YDIVE MACHINE FIRST -->
-    <section class="hero-machine" aria-labelledby="hero-title">
-      <div class="wrap">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="hero-badge-row">
-              <span class="hero-pill"><span class="dot" aria-hidden="true"></span>Studio 2.8.8 Live</span>
-              <span class="eyebrow">Standalone Hardware &amp; Plugin Suite</span>
-            </div>
+    <!-- 1. CLASSIC ATMOSPHERIC HERO -->
+    <section class="landing-hero" aria-labelledby="hero-title">
+      <div class="wrap landing-hero-grid">
+        <div>
+          <span class="hero-kicker">Open-source instrument &amp; 27-plugin ecosystem</span>
 
-            <h1 class="hero-title" id="hero-title"><span>ydive</span><br>machine</h1>
+          <h1 class="landing-title" id="hero-title">
+            ydive machine
+            <em>Sound, untethered.</em>
+          </h1>
 
-            <p class="hero-lede">
-              A standalone desktop instrument for tactile live jamming. Connect an <strong>APC40 mkII</strong>, a MIDI keyboard, or a hardware synth into <strong>eight live pedalboard tracks</strong>, shared ambient space, and <strong>27 original instruments &amp; effects</strong> — no laptop required.
-            </p>
+          <p class="landing-lede">
+            A standalone desktop instrument and open plugin suite built for curiosity and live play. Eight modular tracks, custom pedalboards, a shared living space, and twenty-seven original instruments and effects — ready for whatever keyboard, controller, or instrument sits on your desk.
+          </p>
 
-            <div class="hero-actions">
-              <button type="button" class="btn btn-primary" data-open-model>
-                Explore Manta in 3D <span aria-hidden="true">↗</span>
-              </button>
-              <a class="btn btn-secondary" href="#jam">
-                Live Jam Manual <span aria-hidden="true">→</span>
-              </a>
-              <a class="btn btn-ghost" href="#plugins">
-                Browse 27 Plugins ↓
-              </a>
-            </div>
-          </div>
-
-          <div class="hero-stage">
-            <figure class="hero-media-frame">
-              <img
-                src="./assets/img/hero-manta.webp"
-                alt="Ydive Machine Manta black desktop enclosure with ice-blue manta ray faceplate, OLED screen, and eight tactile encoders"
-                width="1600"
-                height="1067"
-                fetchpriority="high"
-                decoding="sync"
-              >
-              <div class="hero-media-bar">
-                <span class="hero-caption-chip">Manta enclosure · 188 × 139.2 × 70 mm</span>
-                <a class="hero-caption-chip ar-chip" href="./assets/ydive-manta.usdz" rel="ar">
-                  View in AR (iOS) ↗
-                </a>
-              </div>
-            </figure>
+          <div class="landing-actions">
+            <a class="btn btn-primary" href="#suite-showcase">
+              Hear the Suite <span aria-hidden="true">↓</span>
+            </a>
+            <button type="button" class="btn btn-secondary" data-open-model>
+              Inspect in 3D <span aria-hidden="true">↗</span>
+            </button>
+            <a class="btn btn-ghost" href="./docs.html">
+              Documentation →
+            </a>
           </div>
         </div>
 
-        <div class="hero-stats" aria-label="System highlights">
-          <div class="stat-card">
-            <strong>8 Live Tracks + Line-In</strong>
-            <span>Each track owns an instrument or Stereo Line-In, up to 4 inserts, live loop pads, and per-track dry/wet send.</span>
-          </div>
-          <div class="stat-card">
-            <strong>27 Instruments &amp; Effects</strong>
-            <span>Atlas 2.1, Bass 1.1, Synt, Alchemy, Pulse, Unfurl, Shimmer, and 20 tailored studio &amp; ambient effects.</span>
-          </div>
-          <div class="stat-card">
-            <strong>Hands-On Performance</strong>
-            <span>Plug-and-play APC40 mkII, Akai MPK mini 2×4 mapping, iPad Safari stage control, and 8 on-box encoders.</span>
-          </div>
-          <div class="stat-card">
-            <strong>Machine LV2 &amp; DAW VST3</strong>
-            <span>Runs standalone on Raspberry Pi 5 + HiFiBerry and opens with the same 8-knob language in Ableton Live.</span>
-          </div>
+        <div class="hero-visual">
+          <figure class="hero-figure">
+            <img
+              src="./assets/img/hero-manta.webp"
+              alt="Ydive Machine Manta black desktop enclosure with ice-blue wireframe manta ray faceplate, OLED screen, and eight tactile encoders"
+              width="1600"
+              height="1067"
+              fetchpriority="high"
+              decoding="sync"
+            >
+            <div class="hero-fig-footer">
+              <span class="fig-chip">Manta · 188 × 139.2 × 70 mm</span>
+              <a class="fig-chip is-link" href="./assets/ydive-manta.usdz" rel="ar">
+                View in AR (iOS) ↗
+              </a>
+            </div>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- 2. INSIDE STUDIO 2.8.8 (FRESH DEC 16 ENGINE CAPTURES) -->
-    <section class="section section-band-dark" id="studio" aria-labelledby="studio-title">
+    <!-- 2. PHILOSOPHY: OPEN, FLEXIBLE, VERSATILE -->
+    <section class="principles-band" id="ecosystem" aria-labelledby="philosophy-title">
+      <div class="wrap">
+        <span class="eyebrow" style="display:block;margin-bottom:18px;">Why Ydive exists</span>
+        <h2 class="manifesto-quote" id="philosophy-title">
+          An instrument shouldn’t ask you to replace your studio — it should gather what you already play and turn it into one <em>responsive space.</em>
+        </h2>
+
+        <div class="principles-grid">
+          <article class="principle">
+            <span class="p-num">01 / YOUR RIG, YOUR HANDS</span>
+            <h3>Adaptable to any hardware</h3>
+            <p>
+              Connect any class-compliant USB keyboard, grid controller, or tablet browser — or route an external synthesizer, digital piano, guitar, or acoustic pickup straight into the Stereo Line-In. Play standalone without a laptop, or bring the same tools into your DAW.
+            </p>
+          </article>
+
+          <article class="principle">
+            <span class="p-num">02 / ONE ARCHITECTURE</span>
+            <h3>Plugins → Pedalboards → Space</h3>
+            <p>
+              Every instrument and effect is a self-contained building block sharing the same eight-knob control surface. Stack custom chains per track, blend any channel smoothly into a shared ambient return, and sculpt sound while loops keep breathing.
+            </p>
+          </article>
+
+          <article class="principle">
+            <span class="p-num">03 / OPEN ECOSYSTEM</span>
+            <h3>Transparent from shell to DSP</h3>
+            <p>
+              Built on Raspberry Pi 5, Linux audio, LV2, macOS VST3, and a printable PETG enclosure. Load your own WAV sample packs into Atlas, carry custom patches between hardware and desktop, or inspect the open repositories to see how every piece fits.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INSIDE THE ENGINE (STUDIO 2.8.8 INTERACTIVE PREVIEW) -->
+    <section class="section section-band-dark" id="engine" aria-labelledby="engine-title">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Engine &amp; Interface · Studio 2.8.8</span>
-            <h2 class="display" id="studio-title">Inside the <span class="ice">machine.</span></h2>
+            <span class="eyebrow">The Engine · Studio 2.8.8</span>
+            <h2 class="display" id="engine-title">Inside the <em>engine.</em></h2>
           </div>
           <p class="section-lede">
-            One unified engine across Stage, Play, shared MAIN FX, and 8-track Arrangement export. Open the live interface on an iPad in Safari or drive it directly from hardware controllers.
+            A calm, touch-ready browser interface served straight from the machine. Move effortlessly from an eight-track live stage to individual pedalboards, shared ambient space, and verified multi-track export.
           </p>
         </div>
 
         <div class="studio-layout">
           <div>
-            <div class="studio-tabs" role="tablist" aria-label="Studio 2.8.8 views">
+            <div class="studio-tabs" role="tablist" aria-label="Studio engine views">
               <button type="button" class="studio-tab" role="tab" data-studio-tab="stage" aria-selected="true">
-                <span class="tab-kicker">01 · Bühne / Stage</span>
-                <strong>8-Track Live Console &amp; Clip Grid</strong>
-                <p>Trigger quantized loops, see confirmed Stereo Line-In routing and live meters, hold notes across multiple tracks, and sweep each track’s Spurblende into MAIN FX.</p>
+                <span class="tab-kicker">01 · Stage</span>
+                <strong>Eight Live Tracks &amp; Stereo Line-In</strong>
+                <p>Launch quantized loops, route external instruments onto any track with live input metering, hold notes across layers, and dial each voice into shared space.</p>
               </button>
 
               <button type="button" class="studio-tab" role="tab" data-studio-tab="play" aria-selected="false">
-                <span class="tab-kicker">02 · Spielen / Play</span>
-                <strong>Left Signalweg &amp; 2×4 MPK Controls</strong>
-                <p>The eight rotary controls sit directly beneath the preset bar in two rows of four matching the MPK mini, followed by a real-time 6 s dBFS scope and the full plugin editor.</p>
+                <span class="tab-kicker">02 · Pedalboards</span>
+                <strong>Visual Signal Path &amp; 2×4 Controls</strong>
+                <p>See every instrument and insert connected on the left, shape the eight immediate performance knobs directly below the preset bar, and watch the live 6 s level history.</p>
               </button>
 
               <button type="button" class="studio-tab" role="tab" data-studio-tab="mainfx" aria-selected="false">
                 <span class="tab-kicker">03 · Shared Space</span>
-                <strong>Live MAIN FX Chain (Unfurl → Shimmer)</strong>
-                <p>Load and shape up to four shared effects while loops keep playing. Compare your selected track’s Wet blend right next to the +6 dB calibrated MAIN Return.</p>
+                <strong>Living MAIN FX Chains</strong>
+                <p>Load evolving effects like Unfurl and Shimmer onto the shared return without stopping playback. Balance each track’s direct signal against the collective room.</p>
               </button>
 
               <button type="button" class="studio-tab" role="tab" data-studio-tab="arrange" aria-selected="false">
-                <span class="tab-kicker">04 · Arrangement &amp; Master</span>
-                <strong>Real 8-Board Verified WAV Export</strong>
-                <p>Place clips and takes on the timeline, then render directly through all eight real track boards with automated headroom, checksum, and tail verification.</p>
+                <span class="tab-kicker">04 · Capture &amp; Export</span>
+                <strong>From Improvisation to Master WAV</strong>
+                <p>Arrange recorded clips and takes on a unified timeline, then render through all eight real track pedalboards with automated headroom and integrity verification.</p>
               </button>
             </div>
 
-            <div class="arch-chain" aria-label="Core architecture">
+            <div class="arch-chain" aria-label="Signal architecture">
               <span>Plugins</span>
               <span class="arrow" aria-hidden="true">→</span>
               <span>Pedalboards</span>
               <span class="arrow" aria-hidden="true">→</span>
-              <span>8 Live Tracks</span>
+              <span>8 Tracks</span>
               <span class="arrow" aria-hidden="true">→</span>
-              <span>Spurblende</span>
+              <span>Dry / Wet Blend</span>
               <span class="arrow" aria-hidden="true">→</span>
               <span>MAIN FX</span>
             </div>
@@ -180,7 +200,7 @@
               <img
                 id="studio-preview-img"
                 src="./assets/img/studio/stage-console.webp"
-                alt="Ydive Studio 2.8.8 live stage with Pulse, Bass, Atlas, Synt and active Line-In meter"
+                alt="Ydive Studio 2.8.8 live stage interface showing eight tracks and active Line-In meter"
                 width="1024"
                 height="690"
                 loading="lazy"
@@ -188,7 +208,7 @@
               >
             </div>
             <div class="ipad-meta">
-              <span id="studio-preview-caption">Studio 2.8.8 · 8-track live stage, APC40 mkII console &amp; Stereo Line-In meter</span>
+              <span id="studio-preview-caption">Studio 2.8.8 · Eight-track live stage &amp; Stereo Line-In</span>
               <div class="ipad-sub-pills" id="studio-sub-pills"></div>
             </div>
           </div>
@@ -196,90 +216,43 @@
       </div>
     </section>
 
-    <!-- 3. LIVE JAMMING MANUAL (BILINGUAL EN / DE · STUDIO 2.8.8) -->
-    <section class="section section-band-dark" id="jam" aria-labelledby="jam-title">
-      <div class="wrap">
-        <div class="section-head-stack">
-          <div>
-            <span class="eyebrow eyebrow-mint" id="jam-eyebrow">Studio 2.8.8 · Live Performance Handbook</span>
-            <h2 class="display" id="jam-title">Play Ydive <em>live.</em></h2>
-            <p class="section-lede" id="jam-lede" style="margin-top:12px;">
-              MPK mini, APC40 mkII, iPad Safari, and external instruments on stage — the exact workflow for building loops, shaping shared space, and jamming without a laptop.
-            </p>
-          </div>
-
-          <div class="lang-toggle" role="group" aria-label="Manual language">
-            <button type="button" data-jam-lang="en" aria-pressed="true">EN</button>
-            <button type="button" data-jam-lang="de" aria-pressed="false">DE</button>
-          </div>
-        </div>
-
-        <div id="jam-manual-body"></div>
-      </div>
-    </section>
-
-    <!-- 4. THE YDIVE SUITE (27 PLUGINS — 5 INSTRUMENTS + 22 EFFECTS) -->
-    <section class="section section-band-suite deferred-section" id="plugins" aria-labelledby="plugins-title">
+    <!-- 4. CURATED SUITE SHOWCASE + MUSEUM CATALOGUE OF ALL 27 VOICES -->
+    <section class="section section-band-suite deferred-section" id="suite-showcase" aria-labelledby="suite-showcase-title">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="eyebrow eyebrow-violet">5 Instruments · 22 Effects · VST3 &amp; LV2</span>
-            <h2 class="display" id="plugins-title">The <em>suite.</em></h2>
+            <span class="eyebrow eyebrow-violet">5 Instruments · 22 Effects · LV2 &amp; VST3</span>
+            <h2 class="display" id="suite-showcase-title">Twenty-seven <em class="violet">voices.</em></h2>
           </div>
           <p class="section-lede">
-            Every device shares one eight-knob performance surface across Ydive Machine and Ableton Live. Audition any sound right on the card, or open its full control guide and synced Dry/Wet comparison below.
+            From dual-layer world acoustics and hybrid analog-sampled bass to spectral time stretching, live drone capture, and transparent dynamics — listen directly below, or open any device’s full manual when curiosity strikes.
           </p>
         </div>
 
-        <div class="suite-toolbar">
-          <div class="suite-filters" id="suite-filters" aria-label="Filter suite by category"></div>
-          <span class="suite-count" id="suite-count">Showing 27 of 27 devices</span>
-        </div>
+        <!-- Populated dynamically by js/landing.js with live interactive audio players -->
+        <div class="showcase-lead-row" id="landing-spotlights"></div>
+        <div class="effects-trio-grid" id="landing-effects"></div>
 
-        <div class="catalog-grid" id="catalog-grid"></div>
-      </div>
-    </section>
-
-    <!-- 5. DEEP PLUGIN GUIDE (SYNCHRONIZED DRY/WET A/B + 8-KNOB MAP) -->
-    <section class="section section-band-suite deferred-section" id="suite" aria-labelledby="suite-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow eyebrow-violet">Interactive Reference · All 27 Devices</span>
-            <h2 class="display" id="suite-title">Plugin <em>guide.</em></h2>
-          </div>
-          <p class="section-lede">
-            Explore every device’s eight hardware controls, listen with instant Dry/Wet A/B switching, browse factory presets, and search every detail parameter in context.
-          </p>
-        </div>
-
-        <div class="mobile-plugin-picker">
-          <label for="mobile-plugin-select" class="mono-label" style="display:block;margin-bottom:6px;color:var(--violet);">Select instrument or effect (27)</label>
-          <select id="mobile-plugin-select"></select>
-        </div>
-
-        <div class="manual-shell">
-          <aside class="manual-index" aria-label="Plugin index">
-            <div class="manual-search">
-              <label for="module-query">Find a plugin, sound or control</label>
-              <input type="search" id="module-query" placeholder="Search atlas, bass, pitch…" autocomplete="off">
+        <!-- Complete serene 27-device catalogue linking into docs.html -->
+        <div class="catalogue-wrap">
+          <div class="catalogue-head">
+            <div>
+              <span class="eyebrow eyebrow-violet">Complete Suite Index</span>
+              <h3>Every instrument &amp; effect — <em>ready to explore.</em></h3>
             </div>
-            <div class="index-filters" id="index-filters" aria-label="Filter guide sidebar"></div>
-            <div class="index-status" id="module-result" role="status" aria-live="polite"></div>
-            <nav aria-label="Plugin guide list">
-              <ul class="module-list" id="module-list"></ul>
-            </nav>
-          </aside>
-
-          <article class="plugin-stage" id="plugin-stage" aria-live="polite"></article>
+            <a class="btn btn-secondary" href="./docs.html#suite">
+              Open Full 27-Plugin Reference →
+            </a>
+          </div>
+          <div class="catalogue-groups" id="landing-catalogue"></div>
         </div>
       </div>
     </section>
 
-    <!-- 6. THE MANTA HARDWARE SPEC -->
-    <section class="section section-band-dark deferred-section" id="station" aria-labelledby="station-title">
+    <!-- 5. HARDWARE & OPEN ECOSYSTEM -->
+    <section class="section section-band-dark deferred-section" id="hardware" aria-labelledby="hardware-title">
       <div class="wrap">
-        <div class="manta-spec-grid">
+        <div class="manta-spec-grid" style="margin-bottom:clamp(52px,6vw,84px);">
           <figure class="faceplate-frame">
             <img
               src="./assets/img/manta-faceplate.webp"
@@ -291,93 +264,82 @@
           </figure>
 
           <div>
-            <span class="eyebrow">Enclosure &amp; Hardware</span>
-            <h2 class="display" id="station-title">The <span class="ice">Manta.</span></h2>
-            <p class="section-lede" style="margin-top:14px;">
-              A compact desktop shell designed around eight hands-on rotary controls, a menu encoder, four navigation switches, and an OLED — with the manta ray’s wing lines printed in the same ice blue as the display.
+            <span class="eyebrow">Tactile Hardware</span>
+            <h2 class="display" id="hardware-title">The <em>Manta.</em></h2>
+            <p class="section-lede" style="margin-top:16px;">
+              A quiet, compact shell built around eight rotary controls, a menu encoder, four switches, and a crisp OLED — designed to sit naturally beside a keyboard, a notebook, or a cup of coffee.
             </p>
 
             <dl class="spec-list">
               <div class="spec-cell">
-                <dt>Shell Dimensions</dt>
-                <dd>188 × 139.2 × 70 mm<br><small style="color:var(--ink-muted)">Excluding knobs, screws &amp; feet</small></dd>
+                <dt>Footprint</dt>
+                <dd>188 × 139.2 × 70 mm<br><small style="color:var(--ink-muted)">Compact desktop shell</small></dd>
               </div>
               <div class="spec-cell">
-                <dt>Front Panel</dt>
-                <dd>8 rotary knobs, menu encoder, 4 switches &amp; OLED</dd>
+                <dt>Hands-On Control</dt>
+                <dd>8 encoders, menu dial, 4 switches &amp; OLED</dd>
               </div>
               <div class="spec-cell">
-                <dt>Compute &amp; Audio</dt>
+                <dt>Open Core</dt>
                 <dd>Raspberry Pi 5, HiFiBerry DAC+ ADC &amp; Pico 2</dd>
               </div>
               <div class="spec-cell">
-                <dt>Finish</dt>
-                <dd>Matte black PETG with ice-blue UV print</dd>
+                <dt>Enclosure</dt>
+                <dd>3D-printable matte black PETG · ice-blue print</dd>
               </div>
             </dl>
 
-            <div class="hero-actions" style="margin-bottom:0;">
-              <button type="button" class="btn btn-primary" data-open-model>
+            <div class="landing-actions">
+              <button type="button" class="btn btn-ice" data-open-model>
                 Rotate 3D Model <span aria-hidden="true">↗</span>
               </button>
               <a class="btn btn-secondary" href="./assets/ydive-manta.usdz" rel="ar">
-                Place on Desk in AR (USDZ)
+                View on Desk (AR)
               </a>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 7. DAW & ABLETON PLAYBOOK -->
-    <section class="section section-band-suite deferred-section" id="playbook" aria-labelledby="playbook-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow eyebrow-violet">In Your DAW · macOS VST3</span>
-            <h2 class="display" id="playbook-title">Studio <em>playbook.</em></h2>
-          </div>
-          <p class="section-lede">
-            Start with a sound you know. Every Ydive plugin shares the same Bank 1 hardware layout in Ableton Live as it does on Ydive Machine.
-          </p>
+        <!-- Open Ecosystem Pillars -->
+        <div class="ecosystem-grid">
+          <article class="eco-card">
+            <span class="mono-label">Modular &amp; Portable</span>
+            <h3>Bring your own sounds</h3>
+            <p>Map your own WAV recordings with velocity layers and round-robins inside Atlas, save portable patches, and carry presets seamlessly between the standalone machine and your desktop DAW.</p>
+          </article>
+
+          <article class="eco-card">
+            <span class="mono-label">Dual Platform</span>
+            <h3>Standalone box or DAW suite</h3>
+            <p>Run the full ecosystem standalone on Raspberry Pi ARM64 (LV2), or install the macOS VST3 bundles in Ableton Live and any compatible host with identical eight-knob performance banks.</p>
+          </article>
+
+          <article class="eco-card">
+            <span class="mono-label">Open Source</span>
+            <h3>Built in the open</h3>
+            <p>Part of a connected creative ecosystem alongside InstaJammable and Atem — shared openly on GitHub for musicians, tinkerers, and anyone curious about how hardware and DSP meet.</p>
+          </article>
         </div>
 
-        <div class="playbook-grid">
-          <article class="playbook-card">
-            <h3>First session in Ableton Live</h3>
-            <p>Quit Live before installing. Place the <code>.vst3</code> bundles into <code>~/Library/Audio/Plug-Ins/VST3</code>, enable the VST3 folder in Live’s Plug-Ins preferences, and rescan.</p>
-            <p>Place <a href="#plugin-atlas">Atlas</a>, <a href="#plugin-bass">Bass</a>, <a href="#plugin-synt">Synt</a>, <a href="#plugin-alchemy">Alchemy</a>, or <a href="#plugin-pulse">Pulse</a> on a MIDI track, and any of the 22 effects after an instrument or on a return.</p>
-          </article>
+        <!-- Two Clean Doors into Detailed Docs -->
+        <div class="doors-grid" id="explore-docs">
+          <a class="door-card is-violet" href="./docs.html#suite">
+            <div>
+              <span class="eyebrow eyebrow-violet">Dive into the details</span>
+              <h3>27-Plugin <em class="violet">Reference.</em></h3>
+              <p>Browse every instrument and effect in depth — interactive eight-knob maps, full parameter documentation, UI views, presets, and synchronized Dry/Wet audio comparisons.</p>
+            </div>
+            <span class="door-cta">Browse all 27 guides →</span>
+          </a>
 
-          <article class="playbook-card">
-            <h3>Eight controls under your hand</h3>
-            <p>Select the APC40 control surface in Live and target any Ydive device to map Bank 1 directly to the eight <em>Device Control</em> knobs. Knob 8 consistently controls Output or Ceiling.</p>
-            <p>Need a custom macro order? Open Live’s device Configure mode or wrap the plugin in a Rack to lock the eight slots with your preset.</p>
-          </article>
-
-          <article class="playbook-card">
-            <h3>From pickup to stereo piano</h3>
-            <p>Put <a href="#plugin-body">Body</a> first to sculpt attack and soundboard weight, then feed <a href="#plugin-spaces">Spaces</a> on a 100 % wet return until the room opens gently between notes.</p>
-            <p>If one frequency rings out, place <a href="#plugin-tone">Tone</a> ahead of the send with a dynamic bell tuned to that pitch so quiet notes keep their warmth.</p>
-          </article>
-
-          <article class="playbook-card">
-            <h3>Build an ambient bed &amp; play over it</h3>
-            <p>Drop <a href="#plugin-unfurl">Unfurl</a> on MAIN FX or an insert to capture a living drone you can hold and replace mid-jam, then feed it into <a href="#plugin-shimmer">Shimmer</a> for an evolving upper halo.</p>
-            <p>Reach for <a href="#plugin-bloom">Bloom</a> whenever you want to stretch a recorded phrase across minutes of spectral texture.</p>
-          </article>
-
-          <article class="playbook-card">
-            <h3>Serial vs. parallel chains</h3>
-            <p>Put <a href="#plugin-echo">Echo</a> before <a href="#plugin-holo">Holo</a> so every repeat blooms into space, or flip them to echo an already lush tail. Use parallel returns for independent dry/wet balance.</p>
-            <p>Use <a href="#plugin-split">Split</a> with Solo Sustain on a parallel track to send only the decay tail to reverb while keeping strikes crisp.</p>
-          </article>
-
-          <article class="playbook-card">
-            <h3>Honest level-matched auditioning</h3>
-            <p>Loop a single phrase, match Output by ear, and check stereo width in both headphones and mono. Every latency figure in the Plugin Guide reflects the plugin’s reported delay at 48 kHz.</p>
-            <p><a href="#plugin-ceiling">Ceiling</a> includes a level-matched listen mode and delta audition to hear the exact peaks being shaped.</p>
-          </article>
+          <a class="door-card" href="./docs.html#jam">
+            <div>
+              <span class="eyebrow eyebrow-mint">Hands-on Field Guide · EN / DE</span>
+              <h3>Live Performance <em>Manual.</em></h3>
+              <p>Step-by-step live looping, external Stereo Line-In routing, interactive controller reference, and a live Dry/Wet space simulator for jamming on Studio 2.8.8.</p>
+            </div>
+            <span class="door-cta">Open live manual →</span>
+          </a>
         </div>
       </div>
     </section>
@@ -388,36 +350,37 @@
       <div class="footer-grid">
         <div>
           <a class="brand" href="#top" aria-label="Ydive Audio, back to top">
-            <b>ydive</b><span>audio</span>
+            <b><i>y</i>dive</b><span>audio</span>
           </a>
           <p class="footer-lead">
-            Independent hardware instrument and 27-plugin audio suite built for tactile live jamming, deep ambient sound design, and seamless transition from standalone stage to DAW.
+            An open-source hardware instrument and 27-plugin audio ecosystem for tactile live playing, modular pedalboards, and unhurried sound design.
           </p>
         </div>
 
         <div class="footer-col">
-          <h4>Machine &amp; Live</h4>
+          <h4>Landing</h4>
           <ul>
             <li><a href="#top">Ydive Machine</a></li>
-            <li><a href="#studio">Studio 2.8.8 Interface</a></li>
-            <li><a href="#jam">Live Jam Manual (EN / DE)</a></li>
-            <li><a href="#station">Manta Hardware &amp; 3D</a></li>
+            <li><a href="#ecosystem">Philosophy</a></li>
+            <li><a href="#engine">Studio Engine</a></li>
+            <li><a href="#suite-showcase">27-Voice Suite</a></li>
+            <li><a href="#hardware">The Manta</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Plugin Suite</h4>
+          <h4>Documentation</h4>
           <ul>
-            <li><a href="#plugins">All 27 Devices</a></li>
-            <li><a href="#plugin-atlas">ydi: atlas (2.1)</a></li>
-            <li><a href="#plugin-bass">ydi: bass (1.1)</a></li>
-            <li><a href="#plugin-unfurl">ydi: unfurl</a></li>
-            <li><a href="#playbook">DAW &amp; VST3 Playbook</a></li>
+            <li><a href="./docs.html#suite">Plugin Guide (All 27)</a></li>
+            <li><a href="./docs.html#jam">Live Jam Manual (EN / DE)</a></li>
+            <li><a href="./docs.html#playbook">DAW &amp; VST3 Playbook</a></li>
+            <li><a href="./docs.html#plugin-atlas">ydi: atlas</a></li>
+            <li><a href="./docs.html#plugin-bass">ydi: bass</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Ecosystem &amp; Source</h4>
+          <h4>Open Source</h4>
           <ul>
             <li><a href="https://github.com/stream-schlaf-0x-cell/Y-Dive" target="_blank" rel="noreferrer">Y-Dive on GitHub ↗</a></li>
             <li><a href="https://github.com/stream-schlaf-0x-cell/instajammable" target="_blank" rel="noreferrer">InstaJammable ↗</a></li>
@@ -427,11 +390,11 @@
       </div>
 
       <div class="footer-bottom">
-        <span>ydive audio · Machine Studio 2.8.8 &amp; 27-Plugin Suite · December 2026</span>
+        <span>ydive audio · Open Instrument &amp; Effect Ecosystem</span>
         <div class="format-badges">
-          <span class="format-badge">Standalone Machine (LV2)</span>
+          <span class="format-badge">Open Source · AGPL-3.0</span>
+          <span class="format-badge">Linux ARM64 LV2</span>
           <span class="format-badge">macOS VST3</span>
-          <span class="format-badge">APC40 &amp; MPK Ready</span>
         </div>
       </div>
     </div>
@@ -446,6 +409,6 @@
     <div id="model-stage"></div>
   </dialog>
 
-  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/landing.js"></script>
 </body>
 </html>

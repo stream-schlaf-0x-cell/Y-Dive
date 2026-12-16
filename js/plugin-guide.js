@@ -20,7 +20,7 @@ export async function initPluginsSuite() {
   const mobileSelect = document.getElementById('mobile-plugin-select');
   const stageEl = document.getElementById('plugin-stage');
 
-  if (!catalogEl || !stageEl) return;
+  if (!stageEl) return;
 
   let plugins = [];
   try {
@@ -43,102 +43,98 @@ export async function initPluginsSuite() {
     corpusBySlug.set(p.slug, parts.join(' ').toLowerCase());
   });
 
-  // ── 1. Build Suite Gallery Filters & 27 Cards ────────────────────────
-  const suiteFilterDefs = [
-    { key: 'All', label: `All (${plugins.length})` },
-    { key: 'Instruments', label: `Instruments (${plugins.filter(p => p.kind === 'instrument').length})` },
-    { key: 'Space & time', label: 'Space & time' },
-    { key: 'Motion & color', label: 'Motion & color' },
-    { key: 'Dynamics & tone', label: 'Dynamics & tone' },
-    { key: 'Performance', label: 'Performance' },
-  ];
-
-  let activeSuiteFilter = 'All';
-
-  filterBar.innerHTML = suiteFilterDefs.map(f => `
-    <button type="button" class="filter-pill" data-suite-filter="${esc(f.key)}" aria-pressed="${f.key === 'All'}">${esc(f.label)}</button>
-  `).join('');
-
+  // ── 1. Optional Suite Gallery Filters & Cards (only if present in DOM) ──
   function matchesSuiteFilter(p, key) {
     if (key === 'All') return true;
     if (key === 'Instruments') return p.kind === 'instrument';
     return p.category === key;
   }
 
-  // Build 27 cards
-  const cardEls = new Map();
-  catalogEl.innerHTML = '';
-  plugins.forEach(p => {
-    const card = document.createElement('article');
-    card.className = 'catalog-card';
-    card.style.setProperty('--module', p.color);
-    card.dataset.slug = p.slug;
+  if (catalogEl && filterBar && countEl) {
+    const suiteFilterDefs = [
+      { key: 'All', label: `All (${plugins.length})` },
+      { key: 'Instruments', label: `Instruments (${plugins.filter(p => p.kind === 'instrument').length})` },
+      { key: 'Space & time', label: 'Space & time' },
+      { key: 'Motion & color', label: 'Motion & color' },
+      { key: 'Dynamics & tone', label: 'Dynamics & tone' },
+      { key: 'Performance', label: 'Performance' },
+    ];
 
-    const primaryAudio = (p.audios || []).find(a => !a.isDry) || (p.audios || [])[0];
-    const kindLabel = p.kind === 'instrument' ? 'Instrument' : 'Effect';
+    filterBar.innerHTML = suiteFilterDefs.map(f => `
+      <button type="button" class="filter-pill" data-suite-filter="${esc(f.key)}" aria-pressed="${f.key === 'All'}">${esc(f.label)}</button>
+    `).join('');
 
-    card.innerHTML = `
-      <div class="catalog-art">
-        <span class="kind-chip ${p.kind === 'instrument' ? 'is-instrument' : ''}">${kindLabel}</span>
-        <img src="${esc(p.cardImage)}" alt="${esc(p.shortName)} plugin interface" loading="lazy" decoding="async">
-        ${primaryAudio ? `<button type="button" class="card-play-btn" aria-pressed="false" aria-label="Quick audition ${esc(p.shortName)}">▶ Listen</button>` : ''}
-      </div>
-      <div class="catalog-body" tabindex="0" role="link" aria-label="Open ${esc(p.shortName)} guide">
-        <span class="catalog-rail">${esc(p.rail)}</span>
-        <div class="catalog-top">
-          <h3>${esc(p.shortName)}</h3>
+    const cardEls = new Map();
+    catalogEl.innerHTML = '';
+    plugins.forEach(p => {
+      const card = document.createElement('article');
+      card.className = 'catalog-card';
+      card.style.setProperty('--module', p.color);
+      card.dataset.slug = p.slug;
+
+      const primaryAudio = (p.audios || []).find(a => !a.isDry) || (p.audios || [])[0];
+      const kindLabel = p.kind === 'instrument' ? 'Instrument' : 'Effect';
+
+      card.innerHTML = `
+        <div class="catalog-art">
+          <span class="kind-chip ${p.kind === 'instrument' ? 'is-instrument' : ''}">${kindLabel}</span>
+          <img src="${esc(p.cardImage)}" alt="${esc(p.shortName)} plugin interface" loading="lazy" decoding="async">
+          ${primaryAudio ? `<button type="button" class="card-play-btn" aria-pressed="false" aria-label="Quick audition ${esc(p.shortName)}">▶ Listen</button>` : ''}
         </div>
-        <p>${esc(p.cardBlurb)}</p>
-        <span class="catalog-open-link">Open 8-knob guide & A/B audio →</span>
-      </div>
-    `;
+        <div class="catalog-body" tabindex="0" role="link" aria-label="Open ${esc(p.shortName)} guide">
+          <span class="catalog-rail">${esc(p.rail)}</span>
+          <div class="catalog-top"><h3>${esc(p.shortName)}</h3></div>
+          <p>${esc(p.cardBlurb)}</p>
+          <span class="catalog-open-link">Open 8-knob guide & A/B audio →</span>
+        </div>
+      `;
 
-    const playBtn = card.querySelector('.card-play-btn');
-    if (playBtn && primaryAudio) {
-      playBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleCardAudition(primaryAudio.src, playBtn);
+      const playBtn = card.querySelector('.card-play-btn');
+      if (playBtn && primaryAudio) {
+        playBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleCardAudition(primaryAudio.src, playBtn);
+        });
+      }
+
+      const openGuide = () => {
+        selectPlugin(p.slug, 'start', true);
+        history.replaceState(null, '', `#plugin-${p.slug}`);
+        document.getElementById('suite')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
+      const bodyEl = card.querySelector('.catalog-body');
+      bodyEl.addEventListener('click', openGuide);
+      bodyEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openGuide();
+        }
       });
-    }
 
-    const openGuide = () => {
-      selectPlugin(p.slug, 'start', true);
-      history.replaceState(null, '', `#plugin-${p.slug}`);
-      document.getElementById('suite')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      cardEls.set(p.slug, card);
+      catalogEl.appendChild(card);
+    });
+
+    const updateSuiteFilter = (key) => {
+      filterBar.querySelectorAll('[data-suite-filter]').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.suiteFilter === key));
+      });
+      let visible = 0;
+      plugins.forEach(p => {
+        const ok = matchesSuiteFilter(p, key);
+        cardEls.get(p.slug).hidden = !ok;
+        if (ok) visible++;
+      });
+      countEl.textContent = `Showing ${visible} of ${plugins.length} devices`;
     };
 
-    const bodyEl = card.querySelector('.catalog-body');
-    bodyEl.addEventListener('click', openGuide);
-    bodyEl.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openGuide();
-      }
+    filterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-suite-filter]');
+      if (btn) updateSuiteFilter(btn.dataset.suiteFilter);
     });
-
-    cardEls.set(p.slug, card);
-    catalogEl.appendChild(card);
-  });
-
-  function updateSuiteFilter(key) {
-    activeSuiteFilter = key;
-    filterBar.querySelectorAll('[data-suite-filter]').forEach(b => {
-      b.setAttribute('aria-pressed', String(b.dataset.suiteFilter === key));
-    });
-    let visible = 0;
-    plugins.forEach(p => {
-      const ok = matchesSuiteFilter(p, key);
-      cardEls.get(p.slug).hidden = !ok;
-      if (ok) visible++;
-    });
-    countEl.textContent = `Showing ${visible} of ${plugins.length} devices`;
+    updateSuiteFilter('All');
   }
-
-  filterBar.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-suite-filter]');
-    if (btn) updateSuiteFilter(btn.dataset.suiteFilter);
-  });
-  updateSuiteFilter('All');
 
   // ── 2. Build Deep Plugin Guide Sidebar & Mobile Picker ──────────────
   const indexCatDefs = ['All', 'Instruments', 'Space & time', 'Motion & color', 'Dynamics & tone', 'Performance'];

@@ -1,40 +1,38 @@
-// Ydive Audio — Main Application Controller
-import { initJamManual } from './jam-interactive.js';
-import { initPluginsSuite } from './plugin-guide.js';
+// Ydive Audio — Shared UI Controllers (Nav, Scroll-Spy, Studio Showcase, 3D Modal)
 
 const STUDIO_VIEWS = {
   stage: {
-    caption: 'Studio 2.8.8 · 8-track live stage, APC40 mkII console & Stereo Line-In meter',
+    caption: 'Studio 2.8.8 · Eight-track live stage, clip pads & Stereo Line-In meter',
     subViews: [
-      { key: 'console', label: 'Console & Line-In', img: 'assets/img/studio/stage-console.webp', alt: 'Ydive Studio 2.8.8 live stage with Pulse, Bass, Atlas, Synt and active Line-In meter' },
-      { key: 'keys', label: 'Held Keys & MAIN FX', img: 'assets/img/studio/stage-keys.webp', alt: 'Ydive Studio live stage with held chords on Atlas and Synt plus Unfurl and Shimmer MAIN FX' },
+      { key: 'console', label: 'Console & Line-In', img: 'assets/img/studio/stage-console.webp', alt: 'Ydive Studio 2.8.8 live stage with instruments and active Line-In meter' },
+      { key: 'keys', label: 'Held Keys & MAIN FX', img: 'assets/img/studio/stage-keys.webp', alt: 'Ydive Studio live stage with held notes across tracks and Unfurl + Shimmer MAIN FX' },
     ],
   },
   play: {
-    caption: 'Studio 2.8.8 · Left Signalweg pedalboard, 2×4 MPK mini knobs & 6 s live dBFS scope',
+    caption: 'Studio 2.8.8 · Left visual signal path, 2×4 performance controls & 6 s live dBFS scope',
     subViews: [
-      { key: 'atlas', label: 'Atlas', img: 'assets/img/studio/play-atlas.webp', alt: 'Atlas running in Ydive Studio 2.8.8 Spielen view with 2x4 knobs and Signalweg' },
-      { key: 'bass', label: 'Bass', img: 'assets/img/studio/play-bass.webp', alt: 'Bass running in Ydive Studio 2.8.8 Spielen view' },
-      { key: 'synt', label: 'Synt', img: 'assets/img/studio/play-synt.webp', alt: 'Synt running in Ydive Studio 2.8.8 Spielen view' },
-      { key: 'pulse', label: 'Pulse', img: 'assets/img/studio/play-pulse.webp', alt: 'Pulse running in Ydive Studio 2.8.8 Spielen view' },
+      { key: 'atlas', label: 'Atlas', img: 'assets/img/studio/play-atlas.webp', alt: 'Atlas in Studio 2.8.8 Play view with 2x4 controls and Signalweg' },
+      { key: 'bass', label: 'Bass', img: 'assets/img/studio/play-bass.webp', alt: 'Bass in Studio 2.8.8 Play view' },
+      { key: 'synt', label: 'Synt', img: 'assets/img/studio/play-synt.webp', alt: 'Synt in Studio 2.8.8 Play view' },
+      { key: 'pulse', label: 'Pulse', img: 'assets/img/studio/play-pulse.webp', alt: 'Pulse in Studio 2.8.8 Play view' },
     ],
   },
   mainfx: {
-    caption: 'Studio 2.8.8 · Shared MAIN FX chain (Unfurl → Shimmer), In/Out scope & +6 dB Return calibration',
+    caption: 'Studio 2.8.8 · Shared MAIN FX chain (Unfurl → Shimmer), live In/Out scope & calibrated Return',
     subViews: [
       { key: 'monitor', label: 'Unfurl → Shimmer', img: 'assets/img/studio/main-fx.webp', alt: 'Ydive Studio MAIN FX editor with live Unfurl and Shimmer chain and 6 second scope' },
     ],
   },
   arrange: {
-    caption: 'Studio 2.8.8 · Unified Stage + Arrangement project with verified 8-track real-board WAV Master export',
+    caption: 'Studio 2.8.8 · Unified Stage + Arrangement timeline with verified 8-board WAV Master export',
     subViews: [
-      { key: 'project', label: 'Stage + Arrangement', img: 'assets/img/studio/arrangement.webp', alt: 'Ydive Studio Arrangement view synced with 8-track Stage boards' },
-      { key: 'timeline', label: '8-Track Master Timeline', img: 'assets/img/studio/timeline.webp', alt: 'Ydive Studio 8-track timeline and master render view' },
+      { key: 'project', label: 'Stage + Arrangement', img: 'assets/img/studio/arrangement.webp', alt: 'Ydive Studio Arrangement view synced with eight live boards' },
+      { key: 'timeline', label: '8-Track Timeline', img: 'assets/img/studio/timeline.webp', alt: 'Ydive Studio 8-track arrangement timeline and master render view' },
     ],
   },
 };
 
-function initStudioShowcase() {
+export function initStudioShowcase() {
   const tabs = Array.from(document.querySelectorAll('[data-studio-tab]'));
   const img = document.getElementById('studio-preview-img');
   const caption = document.getElementById('studio-preview-caption');
@@ -81,7 +79,7 @@ function initStudioShowcase() {
   render();
 }
 
-function initMantaDialog() {
+export function initMantaDialog() {
   const dialog = document.getElementById('manta-model');
   const stage = document.getElementById('model-stage');
   const closeBtn = document.querySelector('[data-close-model]');
@@ -103,7 +101,7 @@ function initMantaDialog() {
   closeBtn?.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => stage.replaceChildren());
 
-  // Modern Web Guidance: Safari fallback for <dialog closedby="any">
+  // Safari fallback for <dialog closedby="any">
   if (!('closedBy' in HTMLDialogElement.prototype)) {
     dialog.addEventListener('click', (event) => {
       if (event.target !== dialog) return;
@@ -124,7 +122,7 @@ function initMantaDialog() {
   });
 }
 
-function initNavigation() {
+export function initNavigation() {
   const menuBtn = document.getElementById('nav-menu-btn');
   const drawer = document.getElementById('mobile-drawer');
   if (menuBtn && drawer) {
@@ -140,7 +138,6 @@ function initNavigation() {
     });
   }
 
-  // Accurate scroll-spy for tall sections (#studio, #jam, #plugins, #suite, #station)
   const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
   const targets = navLinks
     .map(a => ({ link: a, id: a.getAttribute('href').slice(1), el: document.querySelector(a.getAttribute('href')) }))
@@ -150,11 +147,10 @@ function initNavigation() {
     let ticking = false;
     const updateActiveNav = () => {
       ticking = false;
-      const anchorY = 140;
+      const anchorY = 150;
       let currentId = null;
       for (const t of targets) {
-        const rect = t.el.getBoundingClientRect();
-        if (rect.top <= anchorY) {
+        if (t.el.getBoundingClientRect().top <= anchorY) {
           currentId = t.id;
         }
       }
@@ -177,11 +173,3 @@ function initNavigation() {
     updateActiveNav();
   }
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-  initNavigation();
-  initStudioShowcase();
-  initMantaDialog();
-  initJamManual();
-  initPluginsSuite();
-});

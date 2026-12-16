@@ -1,53 +1,58 @@
-/* Ydive Audio — Design System Tokens */
+/* Ydive Audio — Editorial & Hardware Design Tokens */
 :root {
   color-scheme: dark;
 
-  /* Core obsidian & deep-water grounds */
-  --bg: #080c10;
-  --bg-elev: #0e141b;
-  --bg-card: #111821;
-  --bg-card-hover: #151e29;
-  --bg-suite: #0b0b11;
-  --bg-suite-panel: #13131c;
+  /* Deep obsidian & slate-water surfaces */
+  --bg: #070a0e;
+  --bg-deep: #05070a;
+  --bg-elev: #0c1117;
+  --bg-card: #10161e;
+  --bg-card-hover: #141c26;
+  --bg-suite: #090a10;
+  --bg-suite-panel: #11131c;
 
-  /* Crisp hairlines */
-  --line: rgba(154, 206, 232, 0.14);
-  --line-strong: rgba(154, 206, 232, 0.28);
-  --line-suite: rgba(214, 198, 255, 0.14);
-  --line-suite-strong: rgba(214, 198, 255, 0.30);
+  /* Hairlines */
+  --line: rgba(168, 206, 228, 0.12);
+  --line-strong: rgba(168, 206, 228, 0.24);
+  --line-suite: rgba(208, 196, 248, 0.13);
+  --line-suite-strong: rgba(208, 196, 248, 0.28);
 
-  /* Ink */
-  --ink: #f2f5f7;
-  --ink-soft: #c5d1d8;
-  --ink-muted: #8ea0aa;
+  /* Warm ivory & slate inks */
+  --ink: #f3f1ec;
+  --ink-soft: #c4cfd6;
+  --ink-muted: #8796a2;
 
-  /* Signature Ydive hardware & suite accents */
-  --ice: #53c2f9;
-  --ice-dim: rgba(83, 194, 249, 0.14);
-  --ice-glow: rgba(83, 194, 249, 0.28);
+  /* Signature accents — restrained, luminous, tactile */
+  --ice: #58c4f6;
+  --ice-soft: #9adbf9;
+  --ice-dim: rgba(88, 196, 246, 0.12);
+  --ice-glow: rgba(88, 196, 246, 0.24);
   --mint: #7ce6be;
-  --mint-dim: rgba(124, 230, 190, 0.14);
+  --mint-dim: rgba(124, 230, 190, 0.12);
   --violet: #cbb8ff;
-  --violet-dim: rgba(203, 184, 255, 0.14);
-  --amber: #f0b977;
-  --amber-dim: rgba(240, 185, 119, 0.14);
+  --violet-dim: rgba(203, 184, 255, 0.13);
+  --amber: #edb879;
+  --amber-dim: rgba(237, 184, 121, 0.13);
   --rose: #f27c8e;
 
-  /* Typography */
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --serif: "Iowan Old Style", "Instrument Serif", Georgia, "Times New Roman", serif;
-  --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Three-voice typography system:
+     1. Instrument Serif  — poetic, sculptural curiosity for editorial display
+     2. Plus Jakarta Sans — warm humanist grotesk for headings & prose
+     3. JetBrains Mono    — Swiss technical precision for specs & signal paths */
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
 
   /* Layout rhythm */
-  --max-w: 1420px;
-  --gutter: clamp(18px, 4.4vw, 68px);
-  --nav-h: 66px;
+  --max-w: 1360px;
+  --gutter: clamp(20px, 5vw, 76px);
+  --nav-h: 68px;
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-xl: 26px;
 
-  /* Shadows */
-  --shadow-card: 0 12px 34px rgba(0, 0, 0, 0.36);
-  --shadow-frame: 0 28px 80px rgba(0, 0, 0, 0.58);
+  /* Depth */
+  --shadow-card: 0 14px 40px rgba(0, 0, 0, 0.42);
+  --shadow-frame: 0 32px 96px rgba(0, 0, 0, 0.65);
 }
