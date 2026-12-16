@@ -172,6 +172,8 @@ h1, h2, h3, h4, h5, p, figure, ul, ol, dl {
   top: 0;
   z-index: 120;
   min-height: var(--nav-h);
+  padding-top: env(safe-area-inset-top);
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   background: rgba(7, 10, 14, 0.8);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
